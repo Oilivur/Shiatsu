@@ -17,7 +17,7 @@
   --color-shadow: #4930390d;
   --color-footer-bg: #493039;
   --font-body: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-heading: 'Gelasio', Georgia, 'Times New Roman', serif;
   --site-max: 1160px;
   --page-gutter: clamp(20px, 5vw, 66px);
   --header-height: 84px;

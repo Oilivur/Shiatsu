@@ -2,13 +2,13 @@
   "name": "shiatsu",
   "version": "1.0.0",
   "main": "main.js",
-"scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "build:local": "vite build --config vite.config.local.js",
-  "preview": "vite preview",
-  "serve": "npx serve dist"
-},
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:local": "vite build --config vite.config.local.js",
+    "preview": "vite preview",
+    "serve": "npx serve dist"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Oilivur/Shiatsu.git"
@@ -22,6 +22,7 @@
   "homepage": "https://github.com/Oilivur/Shiatsu#readme",
   "description": "",
   "dependencies": {
+    "@fontsource/gelasio": "^5.3.1",
     "@vitejs/plugin-vue": "^5.2.1",
     "boxicons": "^2.1.4",
     "firebase": "^11.4.0",
