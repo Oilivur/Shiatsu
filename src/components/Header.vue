@@ -1,158 +1,60 @@
 <template>
-  <header>
-    <router-link to="/" class="logo" aria-label="Terindo">
-      <img class="logo-img" :src="logoPng" alt="Terindo" />
-    </router-link>
-
-
-    <input type="checkbox" id="check" v-model="menuOpen">
-
-    <label for="check" class="icons">
-      <i class="bx bx-menu" v-if="!menuOpen"></i>
-      <i class="bx bx-x" v-else></i>
-    </label>
-
-    <nav :class="{ 'open': menuOpen }">
-      <router-link 
-        v-for="item in menuItems" 
-        :key="item.link" 
-        :to="item.link" 
-        active-class="active"
-        @click="menuOpen = false"
-      >
-        {{ item.label }}
+  <header class="site-header" @keydown.esc="closeMenu(true)">
+    <div class="header-inner site-width">
+      <router-link to="/" class="logo" aria-label="Terindo – avaleht" @click="closeMenu()">
+        <img :src="logo" alt="Terindo" width="720" height="293" />
       </router-link>
-    
-      <router-link 
-        v-if="isAdmin" 
-        to="/admin" 
-        active-class="active"
-        @click="menuOpen = false"
-      >
-      Admin
-    </router-link>
 
-      <button v-if="isAdmin" @click="handleLogout">Logout</button>
-    </nav>
+      <button ref="menuButton" class="menu-toggle" type="button" aria-controls="main-nav"
+        :aria-expanded="menuOpen" :aria-label="menuOpen ? 'Sulge menüü' : 'Ava menüü'" @click.stop="toggleMenu">
+        <svg v-if="!menuOpen" width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg v-else width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <nav id="main-nav" class="main-nav" :class="{ 'is-open': menuOpen }" aria-label="Peamenüü">
+        <router-link v-for="item in menuItems" :key="item.link" :to="item.link" :class="{ 'section-active': item.link === '/termas' && route.name === 'termas' }" @click="closeMenu()">{{ item.label }}</router-link>
+        <router-link v-if="isAdmin" to="/admin" @click="closeMenu()">Admin</router-link>
+        <button v-if="isAdmin" type="button" class="text-button" @click="handleLogout">Logout</button>
+      </nav>
+    </div>
   </header>
 </template>
 
-<script>
-import { ref, onMounted, onUnmounted, inject } from "vue";
-import logoPng from "@/assets/pictures/brand/Terindo-Logo-Horizontal-dark.png";
+<script setup>
+import { ref, watch, onMounted, onUnmounted, inject } from 'vue'
+import { useRoute } from 'vue-router'
+import logo from '@/assets/pictures/brand/Terindo-Wordmark-dark.png'
 
-export default {
-  setup() {
-    const menuOpen = ref(false);
-    const isAdmin = ref(false);
-    const handleLogout = inject("handleLogout");
-
-    const menuItems = [
-      { label: "Teraapiad-massaažid", link: "/termas" },
-      { label: "Shindo treeningud", link: "/shindo" },
-      { label: "Hinnakiri", link: "/hinnakiri" },
-      { label: "Minust", link: "/minust" },
-      { label: "Kontakt", link: "/kontakt" }
-    ];
-
-    const closeMenuOnOutsideClick = (event) => {
-      const nav = document.querySelector("nav");
-      const icons = document.querySelector(".icons");
-
-      if (menuOpen.value && nav && !nav.contains(event.target) && !icons.contains(event.target)) {
-        menuOpen.value = false;
-      }
-    };
-
-    const checkScreenSize = () => {
-      if (window.innerWidth > 1079) {
-        menuOpen.value = false;
-      }
-    };
-
-    onMounted(() => {
-      window.addEventListener("resize", checkScreenSize);
-      document.addEventListener("click", closeMenuOnOutsideClick);
-
-      const storedKey = localStorage.getItem("adminKey");
-      if (storedKey) {
-        isAdmin.value = true;
-      }
-    });
-
-    onUnmounted(() => {
-      window.removeEventListener("resize", checkScreenSize);
-      document.removeEventListener("click", closeMenuOnOutsideClick);
-    });
-
-    return { menuOpen, menuItems, isAdmin, handleLogout, logoPng };
-  }
-};
+defineProps({ isAdmin: Boolean })
+const route = useRoute()
+const menuOpen = ref(false)
+const menuButton = ref(null)
+const handleLogout = inject('handleLogout')
+const menuItems = [
+  { label: 'Teraapiad ja massaažid', link: '/termas' },
+  { label: 'Shindo treeningud', link: '/shindo' },
+  { label: 'Minust', link: '/minust' },
+]
+function toggleMenu() {
+  menuOpen.value = !menuOpen.value
+}
+function closeMenu(returnFocus = false) {
+  const wasOpen = menuOpen.value
+  menuOpen.value = false
+  if (wasOpen && returnFocus) menuButton.value?.focus()
+}
+function onOutsideClick(event) {
+  if (menuOpen.value && !event.composedPath().some(node => node instanceof Element && node.classList.contains('site-header'))) closeMenu()
+}
+function onResize() {
+  if (window.innerWidth > 900) closeMenu()
+}
+watch(() => route.fullPath, () => closeMenu())
+onMounted(() => {
+  document.addEventListener('click', onOutsideClick)
+  window.addEventListener('resize', onResize)
+})
+onUnmounted(() => {
+  document.removeEventListener('click', onOutsideClick)
+  window.removeEventListener('resize', onResize)
+})
 </script>
-
-<style scoped>
-#check {
-  display: none;
-}
-
-.icons {
-  display: none;
-  cursor: pointer;
-  font-size: 2rem;
-  color: var(--color-text);
-}
-
-@media (max-width: 1079px) {
-  .icons {
-    display: inline-flex;
-  }
-
-  nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: rgba(0, 0, 0, 0);
-    backdrop-filter: blur(50px);
-    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .1);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    opacity: 0;
-    height: 0;
-    transition: opacity 0.5s ease, transform 0.5s ease, height 0.5s ease;
-    pointer-events: none;
-  }
-
-  nav.open {
-    opacity: 1;
-    transform: translateY(0);
-    background: rgba(0, 0, 0, 0.1);
-    height: auto;
-    pointer-events: auto;
-  }
-
-  nav a {
-    display: block;
-    font-size: 1.1rem;
-    margin: 1rem 0;
-    opacity: 0;
-    transform: translateY(-10px);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-  }
-
-  nav.open a {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  nav.open a:nth-child(1) { transition-delay: 0.1s; }
-  nav.open a:nth-child(2) { transition-delay: 0.2s; }
-  nav.open a:nth-child(3) { transition-delay: 0.3s; }
-  nav.open a:nth-child(4) { transition-delay: 0.4s; }
-  nav.open a:nth-child(5) { transition-delay: 0.5s; }
-  nav.open a:nth-child(6) { transition-delay: 0.6s; } /* Admin */
-}
-</style>

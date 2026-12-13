@@ -38,7 +38,7 @@ export default {
 </script>
 
 <template>
-  <div>
+  <main id="main-content" tabindex="-1" class="detail-page site-width admin-page">
     <h1>Admin Login</h1>
     <form @submit.prevent="login">
       <label for="email">Email:</label>
@@ -50,5 +50,5 @@ export default {
       <button type="submit">Login</button>
       <p v-if="errorMessage" style="color: red">{{ errorMessage }}</p>
     </form>
-  </div>
+  </main>
 </template>

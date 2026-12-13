@@ -1,9 +1,32 @@
 <template>
-    <main>
+  <main id="main-content" tabindex="-1" class="detail-page site-width">
+    <div class="page-heading">
+      <router-link to="/" class="back-link"><span aria-hidden="true">←</span> Avaleht</router-link>
       <h1>Teraapiad ja massaažid</h1>
-  
-      <div class="content-box">
-        <h2>Shindo massaaž</h2>
+    </div>
+    <div class="therapy-layout">
+      <aside id="hinnakiri" class="therapy-index" aria-labelledby="price-heading">
+        <div class="therapy-index-inner">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Hinnakiri</p>
+          <h2 id="price-heading">Teenused ja hinnad</h2>
+          <ul class="price-index">
+            <li v-for="service in services" :key="service.id">
+              <router-link :to="'/termas/' + service.id">
+                <span>{{ service.label }}</span><strong>{{ service.price }}</strong>
+              </router-link>
+            </li>
+          </ul>
+          <p class="stebby-note">Võimalik tasuda ka läbi Stebby</p>
+          <router-link to="/minust" class="button button-primary index-contact">Kontakt <span aria-hidden="true">→</span></router-link>
+        </div>
+      </aside>
+      <div class="therapy-content">
+        <section id="shindo-massaaz" class="therapy-section">
+          <h2>Shindo massaaž</h2>
+          <div class="price-strip">
+            <span>{{ services[0].label }}</span><strong>{{ services[0].price }}</strong>
+          </div>
+          <div class="prose">
         <p>
           <strong>Shindo massaaž</strong> on idamaine tervendusmeetod, mis põhineb Jaapani vanadel traditsioonidel.
           Shindo käsitlus inimesest on terviklik. Teraapia käigus mõjutatakse inimese keha läbivat 12 energiameridiaani, 
@@ -29,9 +52,19 @@
           <li>korrastab ainevahetust</li>
           <li>leevendab väsimust ja unetust, ärevust ja stressi</li>
         </ul>
+          </div>
+          <div id="shindo-privaatne-venitus" class="related-price">
+            <h3>{{ services[1].title }}</h3>
+            <div class="price-strip"><span>{{ services[1].label }}</span><strong>{{ services[1].price }}</strong></div>
+          </div>
+        </section>
 
-  
-        <h2>Ki-Shiatsu teraapia</h2>
+        <section id="ki-shiatsu" class="therapy-section">
+          <h2>Ki-Shiatsu teraapia</h2>
+          <div class="price-strip">
+            <span>{{ services[2].label }}</span><strong>{{ services[2].price }}</strong>
+          </div>
+          <div class="prose">
         <p>
           <strong>Ki-Shiatsu teraapia</strong> on Jaapani tuntumaid raviteraapiaid olles tõhusaks vahendiks probleemide algpõhjuse määramiseks ja mõjutamiseks. 
           Teraapiaga stimuleeritakse keha iseeneslikku paranemisvõimet, suurendatakse organismi enda elujõudu. 
@@ -60,9 +93,15 @@
           Edasi toimetame pea-, kaela, selja ning lõpuks käte ja jalgade meridiaanidega. 
           Shiatsu teraapiat tehakse läbi riiete, seetõttu peaks riietus olema kerge ja mugav. Massaažilauda ja õlisid ei kasutata.
         </p>
+          </div>
+        </section>
 
-
-        <h2>MER-teraapia</h2>
+        <section id="mer-teraapia" class="therapy-section">
+          <h2>MER-teraapia</h2>
+          <div class="price-strip">
+            <span>{{ services[3].label }}</span><strong>{{ services[3].price }}</strong>
+          </div>
+          <div class="prose">
         <p>
           <strong>MER-sidekoemassaaž</strong> on sidekoe tugeval ja aeglasel venitamisel põhinev massaaž, 
           kombineerituna liigeste vabastamise tehnikatega. Sidekoemassaaž on suurepärane meetod lihaste ja kõõluste 
@@ -79,9 +118,15 @@
           Soovitatav on võtta MER massaaži kuurina, kord nädalas kuu aja jooksul või üle nädala 4 korda. 
           Kuur aitab saada sügavamaid tulemusi ning saavutatut kinnistada. Siiski sõltub kordade arv individuaalselt inimesest.
         </p>
+          </div>
+        </section>
 
-  
-        <h2>Lomi-Lomi Nui massaaž</h2>
+        <section id="lomi-lomi-nui" class="therapy-section">
+          <h2>Lomi-Lomi Nui massaaž</h2>
+          <div class="price-strip">
+            <span>{{ services[4].label }}</span><strong>{{ services[4].price }}</strong>
+          </div>
+          <div class="prose">
         <p>
           <strong>Lomi-Lomi nui massaaž</strong> – “Armastuse vool kätes” – ava oma keha ja süda armastusele.
         </p>
@@ -103,81 +148,14 @@
         <p>
           Füüsilisel tasandil stimuleerib Lomi-Lomi Nui massaaž vereringet, seedimist ja luustikku.
         </p>
-
-        <router-link to="/Hinnakiri" class="price-link">Vaata hinnakirja →</router-link>
+          </div>
+        </section>
+        <router-link to="/minust" class="button button-primary detail-contact">Kontakt <span aria-hidden="true">→</span></router-link>
       </div>
-    </main>
-  </template>
+    </div>
+  </main>
+</template>
 
-<style scoped>
-.content-box {
-  position: relative;
-  padding-bottom: 4rem;
-}
-
-
-.content-box h2 {
-  margin-top: 3rem;
-  margin-bottom: 1.5rem;
-}
-
-.content-box h2:first-of-type {
-  margin-top: 0;
-}
-
-.content-box p {
-  margin-bottom: 1.2rem;
-}
-
-.content-box ul {
-  margin-left: 1.5rem;
-  margin-bottom: 1.5rem;
-  list-style-type: disc;
-}
-
-.content-box li {
-  margin-bottom: 0.4rem;
-  padding-left: 0.2rem;
-}
-
-ul, li {
-  text-align: left;
-}
-
-.content-box em {
-  font-style: italic;
-  color: var(--color-text-highlight);
-}
-
-.price-link {
-  position: absolute;
-  bottom: 1.5rem;
-  right: 2rem;
-  font-size: 1rem;
-  color: var(--color-text-highlight);
-  text-decoration: none;
-  font-weight: bold;
-  opacity: 0.9;
-  transition: color 0.2s ease;
-}
-
-.price-link:hover {
-  color: var(--color-accent);
-}
-
-@media (max-width: 768px) {
-  .content-box p {
-    margin-bottom: 1.2rem;
-  }
-
-  .content-box h2 {
-    margin-top: 2rem;
-    margin-bottom: 1.2rem;
-  }
-
-  .price-link {
-    bottom: 1.5rem;
-  }
-}
-</style>
-  
+<script setup>
+import { services } from '@/javascript/services.js'
+</script>

@@ -1,10 +1,24 @@
 :root {
-  --color-bg: #fbd4e4;
-  --background-pic: url("../pictures/taust.webp");
-  --color-text: #3a1a2c; /*deep plum: #3a1a2c, charcoal: #2e2e2e*/
-  --color-text-highlight: #a266c2; /*some blue would be nice: #3c84e2*/
-  --color-accent: #fbd4e4;
-  --color-panel-bg: #ffffff2f;
-  --color-box-bg: #fff5f9b3;
-  --color-shadow: #f8f0ab85;
+  color-scheme: light;
+  --color-bg: #fbf8f5;
+  --color-surface: #fffdfa;
+  --color-text: #382f32;
+  --color-muted: #685c60;
+  --color-heading: #493039;
+  --color-accent: #925066;
+  --color-accent-hover: #733b50;
+  --color-text-highlight: #925066;
+  --color-petal: #f5e4e6;
+  --color-petal-light: #faf0ef;
+  --color-line: #e4d8d6;
+  --color-leaf: #66776a;
+  --color-panel-bg: #fffdfa;
+  --color-box-bg: #fffdfa;
+  --color-shadow: #4930390d;
+  --color-footer-bg: #493039;
+  --font-body: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --font-heading: Georgia, 'Times New Roman', serif;
+  --site-max: 1160px;
+  --page-gutter: clamp(20px, 5vw, 66px);
+  --header-height: 84px;
 }

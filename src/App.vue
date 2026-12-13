@@ -2,17 +2,11 @@
     <div id="app-layout">
       <Header :isAdmin="isAdmin" />
 
+      <button class="skip-link" type="button" @click="skipToContent">Liigu sisu juurde</button>
       <router-view />
 
 
-      <footer class="site-footer">
-        <div class="footer-inner">
-            <img class="footer-logo" :src="footerLogo" alt="Terindo" />
-            <a class="footer-email" href="mailto:terje@terindo.ee">
-            terje@terindo.ee
-            </a>
-        </div>
-      </footer>
+      <SiteFooter />
 
 
     </div>
@@ -21,7 +15,7 @@
   
 <script>
 import "@/assets/css/style.css";
-import footerLogo from "@/assets/pictures/brand/Terindo-Logo-Horizontal-dark.png";
+import SiteFooter from "@/components/SiteFooter.vue";
 import Header from "@/components/Header.vue";
 import { ref, onMounted, onUnmounted, provide } from "vue";
 import { auth, database } from "@/firebase"; // Import Firebase Auth & Database
@@ -29,9 +23,16 @@ import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { get, ref as dbRef } from "firebase/database";
 
 export default {
-      components: { Header },
+      components: { Header, SiteFooter },
       setup() {
           const isAdmin = ref(false);
+          const skipToContent = () => {
+              const main = document.querySelector("main");
+              if (!main) return;
+              if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+              main.focus({ preventScroll: true });
+              main.scrollIntoView({ block: "start", behavior: "auto" });
+          };
   
           // Fetch the admin key from Firebase Realtime Database
           const fetchAdminKey = async () => {
@@ -39,11 +40,8 @@ export default {
                   const adminKeyRef = dbRef(database, "adminKey");
                   const snapshot = await get(adminKeyRef);
 
-                  console.log(adminKeyRef);
-                  console.log(snapshot.val());
-
                   if (snapshot.exists()) {
-                      console.log("✅ Admin Key from Firebase:", snapshot.val());
+
                       return snapshot.val();
                   } else {
                       console.warn("⚠️ No admin key found in Firebase!");
@@ -120,8 +118,7 @@ export default {
   
           provide("handleLogout", handleLogout);
   
-          return { isAdmin, footerLogo };
+          return { isAdmin, skipToContent };
       },
   };
   </script>
-  
