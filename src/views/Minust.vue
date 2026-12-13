@@ -8,7 +8,6 @@
       <div class="about-sidebar">
         <div class="about-image-panel">
           <div class="about-portrait"><img :src="portrait" alt="Terje Loorits" width="450" height="413" /></div>
-          <p class="about-image-caption">Terje Loorits</p>
         </div>
         <section class="about-contact" aria-labelledby="about-contact-heading">
           <h2 id="about-contact-heading">Kontakt</h2>
